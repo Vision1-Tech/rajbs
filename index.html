@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réseau des Associations des Jeunes du Barh-Sara</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS pour l'envoi d'emails -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #4CAF50;
+            --accent-color: #ff9800;
+            --light-color: #f8f9fa;
+            --dark-color: #333;
+            --text-color: #444;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --danger-color: #e74c3c;
+            --success-color: #27ae60;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #1e3d6f;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #3d8b40;
+        }
+
+        .btn-large {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+        }
+
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Header et Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            overflow: hidden;
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 90, 160, 0.8), rgba(44, 90, 160, 0.9)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 90px;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* À propos Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-text {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        /* Activités Section */
+        .activities {
+            background-color: var(--light-color);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .activity-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .activity-img {
+            height: 200px;
+            width: 100%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .activity-content {
+            padding: 25px;
+        }
+
+        .activity-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Section Avantages */
+        .benefits {
+            background-color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .benefit-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Événements Section */
+        .events-slider {
+            position: relative;
+            overflow: hidden;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .events-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .event-card {
+            min-width: 100%;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-date {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .event-date .day {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .event-date .month {
+            font-size: 1.2rem;
+        }
+
+        .event-details {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .event-details h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .event-location {
+            color: var(--secondary-color);
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .slider-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .slider-btn:hover {
+            background-color: #1e3d6f;
+        }
+
+        /* Section Formulaire d'adhésion */
+        .membership {
+            background-color: var(--light-color);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .form-header h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .required {
+            color: var(--danger-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input, .checkbox-option input {
+            width: auto;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ddd;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-number {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .step-line {
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            width: 100px;
+            height: 3px;
+            background-color: #ddd;
+            z-index: -1;
+        }
+
+        .step:last-child .step-line {
+            display: none;
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .form-error {
+            color: var(--danger-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-success {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .form-success i {
+            font-size: 5rem;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+
+        .form-success h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-color);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail i {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer réduit */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo .logo-img {
+            background-color: white;
+        }
+
+        .footer-logo .logo-img img {
+            padding: 5px;
+        }
+
+        .footer-links h3,
+        .footer-social h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        /* Réduire les champs de saisie dans le footer */
+        .footer-social input[type="email"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-social .btn {
+            margin-top: 10px;
+            width: 100%;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 150px 0 80px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-content {
+                padding: 30px 20px;
+            }
+
+            .step {
+                margin: 0 10px;
+            }
+
+            .step-line {
+                width: 40px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .form-header {
+                padding: 20px 15px;
+            }
+
+            .form-header h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header et Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-img">
+                        <!-- Remplacez par votre logo -->
+                        <img src="images/logorajbs.jpg" alt="Logo AJBS">
+                    </div>
+                    <div class="logo-text">
+                        <h1>RAJBS</h1>
+                        <p>Réseau des Associations des Jeunes du Barh-Sara</p>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#activities">Activités</a></li>
+                    <li><a href="#benefits">Avantages</a></li>
+                    <li><a href="#membership-form">Adhérer</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <h2>Unis pour le développement de Barh-Sara</h2>
+            <p>Le Réseau des Associations des Jeunes du Barh-Sara œuvre pour l'épanouissement de la jeunesse, le développement communautaire et la préservation de notre patrimoine culturel. Rejoignez-nous dans cette aventure collective!</p>
+            <div class="hero-btns">
+                <a href="#about" class="btn">Découvrir l'association</a>
+                <a href="#membership-form" class="btn btn-secondary">Adhérer maintenant</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">À propos de nous</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Notre mission et vision</h3>
+                    <p>Fondée en 2022, le Réseau des Associations des Jeunes du Barh-Sara a pour objectif principal de mobiliser les jeunes autour des enjeux de développement local, de promotion culturelle et d'action sociale.</p>
+                    <p>Nous croyons en une jeunesse active, responsable et engagée, capable de contribuer significativement au progrès de notre communauté.</p>
+                    <p>À travers nos différentes activités, nous visons à créer un espace d'échange, de formation et d'action pour les jeunes de Barh-Sara et des environs.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number" id="memberCount">0</span>
+                            <span class="stat-text">Membres actifs</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="projectCount">0</span>
+                            <span class="stat-text">Projets réalisés</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="eventCount">0</span>
+                            <span class="stat-text">Événements organisés</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="activity-img">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activités Section -->
+    <section id="activities" class="activities">
+        <div class="container">
+            <h2 class="section-title">Nos activités</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-img" style="background-color: #2c5aa0;">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Formation et éducation</h3>
+                        <p>Ateliers de renforcement des capacités, cours d'alphabétisation, formations professionnelles et sessions de sensibilisation sur divers thèmes.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-img" style="background-color: #4CAF50;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Environnement</h3>
+                        <p>Campagnes de reboisement, nettoyage des espaces publics, sensibilisation à la gestion des déchets et promotion de l'agriculture durable.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-img" style="background-color: #ff9800;">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h3>Sport et culture</h3>
+                        <p>Organisation de tournois sportifs, promotion des arts et de la culture locale, groupes de danse traditionnelle et activités récréatives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Avantages -->
+    <section id="benefits" class="benefits">
+        <div class="container">
+            <h2 class="section-title">Avantages d'adhésion</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Réseautage</h3>
+                    <p>Rencontrez d'autres jeunes passionnés et élargissez votre réseau professionnel et social.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Formations gratuites</h3>
+                    <p>Bénéficiez de formations dans divers domaines: informatique, entrepreneuriat, leadership, etc.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Opportunités de volontariat</h3>
+                    <p>Participez à des projets communautaires et développez votre expérience professionnelle.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Expression et représentation</h3>
+                    <p>Votre voix compte! Participez aux décisions et représentations de la jeunesse.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Accès aux événements</h3>
+                    <p>Accès prioritaire et souvent gratuit à tous les événements organisés par l'association.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certificats de participation</h3>
+                    <p>Recevez des attestations et certificats valorisant votre engagement associatif.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Événements Section -->
+    <section id="events">
+        <div class="container">
+            <h2 class="section-title">Événements à venir</h2>
+            <div class="events-slider">
+                <div class="events-container" id="eventsContainer">
+                    <!-- Les événements seront chargés par JavaScript -->
+                </div>
+                
+                <div class="slider-controls">
+                    <button class="slider-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulaire d'adhésion -->
+    <section id="membership-form" class="membership">
+        <div class="container">
+            <h2 class="section-title">Formulaire d'adhésion</h2>
+            
+            <div class="form-container">
+                <div class="form-header">
+                    <h3>Devenez membre du RAJBS</h3>
+                    <p>Remplissez ce formulaire pour adhérer à notre association</p>
+                </div>
+                
+                <div class="step-indicator">
+                    <div class="step active" id="step1-indicator">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Informations personnelles</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step" id="step2-indicator">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Informations complémentaires</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step" id="step3-indicator">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Engagement et validation</div>
+                    </div>
+                </div>
+                
+                <div class="form-content">
+                    <!-- Étape 1: Informations personnelles -->
+                    <div class="form-step active" id="step1">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Prénom <span class="required">*</span></label>
+                                <input type="text" id="firstName" class="form-control" required>
+                                <div class="form-error" id="firstName-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">Nom <span class="required">*</span></label>
+                                <input type="text" id="lastName" class="form-control" required>
+                                <div class="form-error" id="lastName-error"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="birthDate">Date de naissance <span class="required">*</span></label>
+                                <input type="date" id="birthDate" class="form-control" required>
+                                <div class="form-error" id="birthDate-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender">Genre <span class="required">*</span></label>
+                                <select id="gender" class="form-control" required>
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="male">Masculin</option>
+                                    <option value="female">Féminin</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                                <div class="form-error" id="gender-error"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Téléphone <span class="required">*</span></label>
+                                <input type="tel" id="phone" class="form-control" required>
+                                <div class="form-error" id="phone-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email <span class="required">*</span></label>
+                                <input type="email" id="email" class="form-control" required>
+                                <div class="form-error" id="email-error"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Adresse complète <span class="required">*</span></label>
+                            <textarea id="address" class="form-control" rows="3" required></textarea>
+                            <div class="form-error" id="address-error"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <div></div>
+                            <button type="button" class="btn" id="nextStep1">Suivant</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 2: Informations complémentaires -->
+                    <div class="form-step" id="step2">
+                        <div class="form-group">
+                            <label for="profession">Profession/Études <span class="required">*</span></label>
+                            <input type="text" id="profession" class="form-control" required>
+                            <div class="form-error" id="profession-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Domaine(s) d'intérêt <span class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="interest1" name="interests" value="education">
+                                    <label for="interest1">Éducation/Formation</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="interest2" name="interests" value="environment">
+                                    <label for="interest2">Environnement</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="interest3" name="interests" value="sport">
+                                    <label for="interest3">Sport</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="interest4" name="interests" value="culture">
+                                    <label for="interest4">Culture/Arts</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="interest5" name="interests" value="entrepreneurship">
+                                    <label for="interest5">Entrepreneuriat</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="interest6" name="interests" value="health">
+                                    <label for="interest6">Santé</label>
+                                </div>
+                            </div>
+                            <div class="form-error" id="interests-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Comment avez-vous connu l'association?</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="source1" name="source" value="friend">
+                                    <label for="source1">Par un ami/membre</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="source2" name="source" value="social">
+                                    <label for="source2">Réseaux sociaux</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="source3" name="source" value="event">
+                                    <label for="source3">Événement</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="source4" name="source" value="other">
+                                    <label for="source4">Autre</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skills">Compétences particulières</label>
+                            <textarea id="skills" class="form-control" rows="3" placeholder="Parlez-nous de vos compétences, talents ou expériences..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="motivation">Pourquoi souhaitez-vous adhérer au réseau? <span class="required">*</span></label>
+                            <textarea id="motivation" class="form-control" rows="4" required></textarea>
+                            <div class="form-error" id="motivation-error"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn" id="prevStep2">Précédent</button>
+                            <button type="button" class="btn" id="nextStep2">Suivant</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 3: Engagement et validation -->
+                    <div class="form-step" id="step3">
+                        <div class="form-group">
+                            <label for="membershipType">Type d'adhésion <span class="required">*</span></label>
+                            <select id="membershipType" class="form-control" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="regular">Membre régulier (5 000 FCFA/an)</option>
+                                <option value="student">Membre étudiant (2 000 FCFA/an)</option>
+                                <option value="benefactor">Membre bienfaiteur (à partir de 10 000 FCFA/an)</option>
+                            </select>
+                            <div class="form-note">Les frais d'adhésion sont annuels et renouvelables chaque année.</div>
+                            <div class="form-error" id="membershipType-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Modalité de paiement <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="payment1" name="payment" value="cash" required>
+                                    <label for="payment1">Espèces</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="payment2" name="payment" value="mobile" required>
+                                    <label for="payment2">Mobile money</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="payment3" name="payment" value="bank" required>
+                                    <label for="payment3">Virement bancaire</label>
+                                </div>
+                            </div>
+                            <div class="form-error" id="payment-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="agreement1" required>
+                                <label for="agreement1">Je reconnais avoir pris connaissance des statuts et règlement intérieur de l'association <span class="required">*</span></label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="agreement2" required>
+                                <label for="agreement2">Je m'engage à respecter les valeurs et principes de l'association <span class="required">*</span></label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="agreement3">
+                                <label for="agreement3">Je souhaite recevoir les informations et actualités de l'association par email</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn" id="prevStep3">Précédent</button>
+                            <button type="button" class="btn" id="submitForm">Soumettre mon adhésion</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Écran de chargement -->
+                    <div class="form-step" id="loadingStep">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div>
+                            <h3>Envoi en cours...</h3>
+                            <p>Veuillez patienter pendant que nous traitons votre adhésion.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Message de succès -->
+                    <div class="form-step" id="successMessage">
+                        <div class="form-success">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Adhésion soumise avec succès!</h3>
+                            <p>Merci <span id="successName"></span> pour votre demande d'adhésion à l'Association des Jeunes du Barh-Sara.</p>
+                            <p>Nous avons bien reçu votre formulaire et nous vous contacterons dans les plus brefs délais pour finaliser votre adhésion.</p>
+                            <p>Vous recevrez un email de confirmation à l'adresse <strong id="successEmail"></strong>.</p>
+                            <div style="margin-top: 30px;">
+                                <a href="#accueil" class="btn">Retour à l'accueil</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message d'erreur -->
+                    <div class="form-step" id="errorMessage">
+                        <div class="form-success" style="color: var(--danger-color);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Erreur d'envoi</h3>
+                            <p>Désolé, une erreur est survenue lors de l'envoi de votre formulaire.</p>
+                            <p>Veuillez réessayer ou nous contacter directement à <strong>adhesion@rajbs-barhsara@gmail.com</strong>.</p>
+                            <div style="margin-top: 30px;">
+                                <button class="btn" id="retryButton">Réessayer</button>
+                                <a href="#contact" class="btn btn-secondary" style="margin-left: 10px;">Nous contacter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: #666;">
+                <p>Les adhésions sont envoyées à : <strong>adhesion@rajbs-barhsara@gmail.com</strong></p>
+                <p>Vous recevrez une confirmation par email dans les 24 heures.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Questions sur l'adhésion?</h3>
+                    <p>Si vous avez des questions concernant le formulaire d'adhésion ou le processus, n'hésitez pas à nous contacter:</p>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>+235 63 33 35 45</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email des adhésions</h4>
+                            <p>adhesion@rajbs-barhsara@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email général</h4>
+                            <p>contact@rajbs-barhsar@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Heures de bureau</h4>
+                            <p>Lundi - Vendredi: 9h - 17h</p>
+                            <p>Samedi: 9h - 13h</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" id="contactName" placeholder="Votre nom" required>
+                        <input type="email" id="contactEmail" placeholder="Votre email" required>
+                        <input type="text" id="contactSubject" placeholder="Sujet" required>
+                        <textarea id="contactMessage" placeholder="Votre message" required></textarea>
+                        <button type="submit" class="btn" id="contactSubmit">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <div class="logo-img">
+                            <!-- Remplacez par votre logo -->
+                            <img src="images/logorajbs.jpg" alt="Logo AJBS">
+                        </div>
+                        <div class="logo-text">
+                            <h1>RAJBS</h1>
+                            <p>Réseau des Associations des Jeunes du Barh-Sara</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px;">Unis pour le développement et l'épanouissement de la jeunesse de Barh-Sara.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#activities">Activités</a></li>
+                        <li><a href="#benefits">Avantages</a></li>
+                        <li><a href="#membership-form">Adhérer</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p style="margin-top: 20px;">Inscrivez-vous à notre newsletter pour rester informé de nos activités.</p>
+                    <input type="email" id="newsletterEmail" placeholder="Votre email" style="width: 100%; padding: 8px 10px; margin-top: 10px; border-radius: 5px; border: none;">
+                    <button class="btn" id="newsletterBtn" style="margin-top: 10px; width: 100%; padding: 10px;">S'abonner</button>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 RAJ du Barh-Sara. Tous droits réservés. Conçu et diffusé par Abdelaziz Ali</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Configuration EmailJS
+        // Remplacez ces valeurs par vos identifiants EmailJS
+        emailjs.init("YOUR_PUBLIC_KEY"); // À remplacer par votre clé publique EmailJS
+        
+        const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID"; // À remplacer
+        const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID"; // À remplacer
+        const EMAILJS_TEMPLATE_CONFIRMATION = "YOUR_CONFIRMATION_TEMPLATE_ID"; // À remplacer
+        
+        // Email de destination
+        const ADMIN_EMAIL = "adhesion@ajbs-barhsara.org";
+        const CONTACT_EMAIL = "contact@ajbs-barhsara.org";
+        
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Animation des statistiques
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+        
+        // Observer pour déclencher l'animation des statistiques
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('memberCount'), 250, 1500);
+                    animateCounter(document.getElementById('projectCount'), 42, 1500);
+                    animateCounter(document.getElementById('eventCount'), 18, 1500);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        observer.observe(document.getElementById('about'));
+        
+        // Données des événements
+        const events = [
+            {
+                day: "15",
+                month: "Nov",
+                title: "Journée de reboisement communautaire",
+                description: "Participation à la campagne de reboisement dans les zones dégradées autour de Barh-Sara. Apportez vos plants!",
+                location: "Colline de Barh-Sara"
+            },
+            {
+                day: "22",
+                month: "Nov",
+                title: "Atelier de formation en informatique",
+                description: "Formation gratuite sur les bases de l'informatique et d'Internet pour les jeunes de 15 à 25 ans.",
+                location: "Centre communautaire de Barh-Sara"
+            },
+            {
+                day: "05",
+                month: "Déc",
+                title: "Tournoi de football inter-quartiers",
+                description: "Finale du tournoi de football qui oppose les jeunes des différents quartiers de Barh-Sara.",
+                location: "Stade municipal de Barh-Sara"
+            },
+            {
+                day: "12",
+                month: "Déc",
+                title: "Soirée culturelle et artistique",
+                description: "Spectacle mettant en valeur les danses et musiques traditionnelles de la région.",
+                location: "Place centrale de Barh-Sara"
+            }
+        ];
+        
+        // Slider des événements
+        const eventsContainer = document.getElementById('eventsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+        
+        // Générer les cartes d'événements
+        events.forEach(event => {
+            const eventCard = document.createElement('div');
+            eventCard.className = 'event-card';
+            eventCard.innerHTML = `
+                <div class="event-date">
+                    <span class="day">${event.day}</span>
+                    <span class="month">${event.month}</span>
+                </div>
+                <div class="event-details">
+                    <h3>${event.title}</h3>
+                    <p>${event.description}</p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${event.location}</span>
+                    </div>
+                    <a href="#contact" class="btn" style="margin-top: 15px;">S'inscrire</a>
+                </div>
+            `;
+            eventsContainer.appendChild(eventCard);
+        });
+        
+        // Fonction pour mettre à jour le slider
+        function updateSlider() {
+            eventsContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        // Événements pour les boutons du slider
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide === 0) ? events.length - 1 : currentSlide - 1;
+            updateSlider();
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide === events.length - 1) ? 0 : currentSlide + 1;
+            updateSlider();
+        });
+        
+        // Auto-slide toutes les 5 secondes
+        setInterval(() => {
+            currentSlide = (currentSlide === events.length - 1) ? 0 : currentSlide + 1;
+            updateSlider();
+        }, 5000);
+        
+        // Gestion du formulaire d'adhésion multi-étapes
+        let currentFormStep = 1;
+        
+        // Éléments du formulaire
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const loadingStep = document.getElementById('loadingStep');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        // Indicateurs d'étape
+        const step1Indicator = document.getElementById('step1-indicator');
+        const step2Indicator = document.getElementById('step2-indicator');
+        const step3Indicator = document.getElementById('step3-indicator');
+        
+        // Boutons de navigation
+        const nextStep1Btn = document.getElementById('nextStep1');
+        const prevStep2Btn = document.getElementById('prevStep2');
+        const nextStep2Btn = document.getElementById('nextStep2');
+        const prevStep3Btn = document.getElementById('prevStep3');
+        const submitFormBtn = document.getElementById('submitForm');
+        const retryButton = document.getElementById('retryButton');
+        
+        // Fonction pour passer à l'étape suivante
+        function goToStep(step) {
+            // Cacher toutes les étapes
+            step1.classList.remove('active');
+            step2.classList.remove('active');
+            step3.classList.remove('active');
+            loadingStep.classList.remove('active');
+            successMessage.classList.remove('active');
+            errorMessage.classList.remove('active');
+            
+            // Mettre à jour les indicateurs
+            step1Indicator.classList.remove('active', 'completed');
+            step2Indicator.classList.remove('active', 'completed');
+            step3Indicator.classList.remove('active', 'completed');
+            
+            // Afficher l'étape demandée
+            if (step === 1) {
+                step1.classList.add('active');
+                step1Indicator.classList.add('active');
+            } else if (step === 2) {
+                step2.classList.add('active');
+                step2Indicator.classList.add('active');
+                step1Indicator.classList.add('completed');
+            } else if (step === 3) {
+                step3.classList.add('active');
+                step3Indicator.classList.add('active');
+                step1Indicator.classList.add('completed');
+                step2Indicator.classList.add('completed');
+            } else if (step === 'loading') {
+                loadingStep.classList.add('active');
+                step1Indicator.classList.add('completed');
+                step2Indicator.classList.add('completed');
+                step3Indicator.classList.add('completed');
+            } else if (step === 'success') {
+                successMessage.classList.add('active');
+                step1Indicator.classList.add('completed');
+                step2Indicator.classList.add('completed');
+                step3Indicator.classList.add('completed');
+            } else if (step === 'error') {
+                errorMessage.classList.add('active');
+                step1Indicator.classList.add('completed');
+                step2Indicator.classList.add('completed');
+                step3Indicator.classList.add('completed');
+            }
+            
+            if (typeof step === 'number') {
+                currentFormStep = step;
+            }
+        }
+        
+        // Validation de l'étape 1
+        function validateStep1() {
+            let isValid = true;
+            
+            document.querySelectorAll('#step1 .form-error').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const birthDate = document.getElementById('birthDate');
+            const gender = document.getElementById('gender');
+            const phone = document.getElementById('phone');
+            const email = document.getElementById('email');
+            const address = document.getElementById('address');
+            
+            if (!firstName.value.trim()) {
+                document.getElementById('firstName-error').textContent = 'Le prénom est requis';
+                document.getElementById('firstName-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!lastName.value.trim()) {
+                document.getElementById('lastName-error').textContent = 'Le nom est requis';
+                document.getElementById('lastName-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!birthDate.value) {
+                document.getElementById('birthDate-error').textContent = 'La date de naissance est requise';
+                document.getElementById('birthDate-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!gender.value) {
+                document.getElementById('gender-error').textContent = 'Le genre est requis';
+                document.getElementById('gender-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!phone.value.trim()) {
+                document.getElementById('phone-error').textContent = 'Le téléphone est requis';
+                document.getElementById('phone-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!email.value.trim()) {
+                document.getElementById('email-error').textContent = 'L\'email est requis';
+                document.getElementById('email-error').style.display = 'block';
+                isValid = false;
+            } else if (!isValidEmail(email.value)) {
+                document.getElementById('email-error').textContent = 'L\'email n\'est pas valide';
+                document.getElementById('email-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!address.value.trim()) {
+                document.getElementById('address-error').textContent = 'L\'adresse est requise';
+                document.getElementById('address-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // Validation de l'étape 2
+        function validateStep2() {
+            let isValid = true;
+            
+            document.querySelectorAll('#step2 .form-error').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            const profession = document.getElementById('profession');
+            const interests = document.querySelectorAll('input[name="interests"]:checked');
+            const motivation = document.getElementById('motivation');
+            
+            if (!profession.value.trim()) {
+                document.getElementById('profession-error').textContent = 'La profession est requise';
+                document.getElementById('profession-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (interests.length === 0) {
+                document.getElementById('interests-error').textContent = 'Sélectionnez au moins un domaine d\'intérêt';
+                document.getElementById('interests-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!motivation.value.trim()) {
+                document.getElementById('motivation-error').textContent = 'La motivation est requise';
+                document.getElementById('motivation-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // Validation de l'étape 3
+        function validateStep3() {
+            let isValid = true;
+            
+            document.querySelectorAll('#step3 .form-error').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            const membershipType = document.getElementById('membershipType');
+            const payment = document.querySelector('input[name="payment"]:checked');
+            const agreement1 = document.getElementById('agreement1');
+            const agreement2 = document.getElementById('agreement2');
+            
+            if (!membershipType.value) {
+                document.getElementById('membershipType-error').textContent = 'Le type d\'adhésion est requis';
+                document.getElementById('membershipType-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!payment) {
+                document.getElementById('payment-error').textContent = 'La modalité de paiement est requise';
+                document.getElementById('payment-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!agreement1.checked) {
+                isValid = false;
+                alert('Vous devez accepter les statuts et règlement intérieur de l\'association');
+            }
+            
+            if (!agreement2.checked) {
+                isValid = false;
+                alert('Vous devez vous engager à respecter les valeurs et principes de l\'association');
+            }
+            
+            return isValid;
+        }
+        
+        // Fonction pour valider l'email
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        // Événements des boutons de navigation
+        nextStep1Btn.addEventListener('click', () => {
+            if (validateStep1()) {
+                goToStep(2);
+            }
+        });
+        
+        prevStep2Btn.addEventListener('click', () => {
+            goToStep(1);
+        });
+        
+        nextStep2Btn.addEventListener('click', () => {
+            if (validateStep2()) {
+                goToStep(3);
+            }
+        });
+        
+        prevStep3Btn.addEventListener('click', () => {
+            goToStep(2);
+        });
+        
+        // Fonction pour envoyer l'email d'adhésion
+        async function sendMembershipEmail(formData) {
+            try {
+                // Préparer les données pour EmailJS
+                const templateParams = {
+                    to_email: ADMIN_EMAIL,
+                    from_name: `${formData.firstName} ${formData.lastName}`,
+                    from_email: formData.email,
+                    subject: `Nouvelle demande d'adhésion - ${formData.firstName} ${formData.lastName}`,
+                    message: `
+                    NOUVELLE DEMANDE D'ADHÉSION
+                    
+                    Informations personnelles:
+                    - Nom: ${formData.lastName}
+                    - Prénom: ${formData.firstName}
+                    - Date de naissance: ${formData.birthDate}
+                    - Genre: ${formData.gender}
+                    - Téléphone: ${formData.phone}
+                    - Email: ${formData.email}
+                    - Adresse: ${formData.address}
+                    
+                    Informations complémentaires:
+                    - Profession/Études: ${formData.profession}
+                    - Centres d'intérêt: ${formData.interests.join(', ')}
+                    - Compétences: ${formData.skills || 'Non spécifié'}
+                    - Motivation: ${formData.motivation}
+                    - Comment avez-vous connu l'association: ${formData.source || 'Non spécifié'}
+                    
+                    Détails de l'adhésion:
+                    - Type d'adhésion: ${formData.membershipType}
+                    - Modalité de paiement: ${formData.payment}
+                    - Newsletter: ${formData.newsletter ? 'Oui' : 'Non'}
+                    
+                    Date de soumission: ${new Date().toLocaleString('fr-FR')}
+                    `
+                };
+                
+                // Envoyer l'email à l'administration
+                const adminResponse = await emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    EMAILJS_TEMPLATE_ID,
+                    templateParams
+                );
+                
+                // Envoyer l'email de confirmation à l'adhérent
+                const confirmationParams = {
+                    to_email: formData.email,
+                    to_name: `${formData.firstName} ${formData.lastName}`,
+                    from_name: "Association des Jeunes du Barh-Sara",
+                    subject: "Confirmation de votre demande d'adhésion",
+                    message: `
+                    Cher(e) ${formData.firstName},
+                    
+                    Nous avons bien reçu votre demande d'adhésion à l'Association des Jeunes du Barh-Sara.
+                    
+                    Récapitulatif de votre demande:
+                    - Type d'adhésion: ${formData.membershipType}
+                    - Modalité de paiement: ${formData.payment}
+                    
+                    Notre équipe va étudier votre demande et vous contactera dans les plus brefs délais pour finaliser votre adhésion.
+                    
+                    Si vous avez des questions, n'hésitez pas à nous contacter à ${ADMIN_EMAIL}
+                    
+                    Cordialement,
+                    L'équipe de l'AJBS
+                    
+                    Association des Jeunes du Barh-Sara
+                    Email: ${ADMIN_EMAIL}
+                    `
+                };
+                
+                const confirmationResponse = await emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    EMAILJS_TEMPLATE_CONFIRMATION,
+                    confirmationParams
+                );
+                
+                return { success: true, adminResponse, confirmationResponse };
+                
+            } catch (error) {
+                console.error('Erreur lors de l\'envoi de l\'email:', error);
+                return { success: false, error };
+            }
+        }
+        
+        // Soumission du formulaire
+        submitFormBtn.addEventListener('click', async () => {
+            if (validateStep3()) {
+                // Récupérer les données du formulaire
+                const formData = {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    birthDate: document.getElementById('birthDate').value,
+                    gender: document.getElementById('gender').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value,
+                    profession: document.getElementById('profession').value,
+                    motivation: document.getElementById('motivation').value,
+                    membershipType: document.getElementById('membershipType').value,
+                    payment: document.querySelector('input[name="payment"]:checked').value,
+                    interests: Array.from(document.querySelectorAll('input[name="interests"]:checked')).map(cb => cb.value),
+                    source: document.querySelector('input[name="source"]:checked')?.value || '',
+                    skills: document.getElementById('skills').value || '',
+                    newsletter: document.getElementById('agreement3').checked
+                };
+                
+                // Afficher l'écran de chargement
+                goToStep('loading');
+                
+                try {
+                    // Envoyer l'email
+                    const result = await sendMembershipEmail(formData);
+                    
+                    if (result.success) {
+                        // Afficher le message de succès
+                        document.getElementById('successName').textContent = formData.firstName + ' ' + formData.lastName;
+                        document.getElementById('successEmail').textContent = formData.email;
+                        goToStep('success');
+                        
+                        // Sauvegarder les données localement (pour backup)
+                        saveFormDataLocally(formData);
+                        
+                    } else {
+                        // Afficher le message d'erreur
+                        goToStep('error');
+                    }
+                    
+                } catch (error) {
+                    console.error('Erreur:', error);
+                    goToStep('error');
+                }
+            }
+        });
+        
+        // Bouton de réessai
+        retryButton.addEventListener('click', () => {
+            goToStep(3);
+        });
+        
+        // Sauvegarde locale des données (fallback)
+        function saveFormDataLocally(formData) {
+            try {
+                // Sauvegarder dans localStorage
+                const submissions = JSON.parse(localStorage.getItem('ajbs_submissions') || '[]');
+                submissions.push({
+                    ...formData,
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('ajbs_submissions', JSON.stringify(submissions));
+                
+                // Télécharger un backup
+                const dataStr = JSON.stringify(formData, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                // Créer un lien de téléchargement
+                const downloadLink = document.createElement('a');
+                downloadLink.href = URL.createObjectURL(dataBlob);
+                downloadLink.download = `adhesion_${formData.lastName}_${formData.firstName}_${Date.now()}.json`;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+                
+            } catch (error) {
+                console.error('Erreur de sauvegarde locale:', error);
+            }
+        }
+        
+        // Gestion du formulaire de contact
+        const contactForm = document.getElementById('contactForm');
+        const contactSubmitBtn = document.getElementById('contactSubmit');
+        
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const contactData = {
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                subject: document.getElementById('contactSubject').value,
+                message: document.getElementById('contactMessage').value
+            };
+            
+            // Désactiver le bouton
+            contactSubmitBtn.disabled = true;
+            contactSubmitBtn.textContent = 'Envoi en cours...';
+            
+            try {
+                // Envoyer l'email de contact
+                const contactParams = {
+                    to_email: CONTACT_EMAIL,
+                    from_name: contactData.name,
+                    from_email: contactData.email,
+                    subject: `Contact site web: ${contactData.subject}`,
+                    message: contactData.message
+                };
+                
+                await emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    EMAILJS_TEMPLATE_ID,
+                    contactParams
+                );
+                
+                alert('Message envoyé avec succès! Nous vous répondrons dans les plus brefs délais.');
+                contactForm.reset();
+                
+            } catch (error) {
+                console.error('Erreur d\'envoi:', error);
+                alert('Erreur lors de l\'envoi du message. Veuillez réessayer ou nous contacter directement par email.');
+            } finally {
+                // Réactiver le bouton
+                contactSubmitBtn.disabled = false;
+                contactSubmitBtn.textContent = 'Envoyer le message';
+            }
+        });
+        
+        // Newsletter
+        document.getElementById('newsletterBtn').addEventListener('click', async () => {
+            const email = document.getElementById('newsletterEmail').value;
+            
+            if (!isValidEmail(email)) {
+                alert('Veuillez entrer une adresse email valide.');
+                return;
+            }
+            
+            const newsletterBtn = document.getElementById('newsletterBtn');
+            newsletterBtn.disabled = true;
+            newsletterBtn.textContent = 'Inscription...';
+            
+            try {
+                // Envoyer l'inscription à la newsletter
+                const newsletterParams = {
+                    to_email: ADMIN_EMAIL,
+                    from_email: email,
+                    subject: 'Nouvelle inscription à la newsletter',
+                    message: `Nouvelle inscription à la newsletter: ${email}`
+                };
+                
+                await emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    EMAILJS_TEMPLATE_ID,
+                    newsletterParams
+                );
+                
+                alert('Merci pour votre inscription à notre newsletter!');
+                document.getElementById('newsletterEmail').value = '';
+                
+            } catch (error) {
+                console.error('Erreur newsletter:', error);
+                alert('Erreur lors de l\'inscription. Veuillez réessayer.');
+            } finally {
+                newsletterBtn.disabled = false;
+                newsletterBtn.textContent = 'S\'abonner';
+            }
+        });
+        
+        // Smooth scroll pour les liens d'ancrage
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Effet de parallaxe pour la section hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+        });
+        
+        // Initialisation de la date de naissance
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            const minDate = new Date(today.getFullYear() - 70, today.getMonth(), today.getDate());
+            const maxDate = new Date(today.getFullYear() - 16, today.getMonth(), today.getDate());
+            
+            document.getElementById('birthDate').min = minDate.toISOString().split('T')[0];
+            document.getElementById('birthDate').max = maxDate.toISOString().split('T')[0];
+            
+            const defaultDate = new Date(today.getFullYear() - 20, today.getMonth(), today.getDate());
+            document.getElementById('birthDate').value = defaultDate.toISOString().split('T')[0];
+            
+            // Afficher un avertissement si EmailJS n'est pas configuré
+            if (emailjs.init.toString().includes("YOUR_PUBLIC_KEY")) {
+                console.warn('⚠️ EmailJS n\'est pas configuré. Veuillez remplacer les identifiants dans le code.');
+                alert('⚠️ Système d\'email non configuré. Les adhésions seront sauvegardées localement mais pas envoyées par email.');
+            }
+        });
+    </script>
+</body>
+</html>
